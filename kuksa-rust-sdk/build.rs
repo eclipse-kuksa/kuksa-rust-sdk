@@ -22,15 +22,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .protoc_arg("--experimental_allow_proto3_optional")
         .compile_protos(
             &[
-                "kuksa-proto/proto/sdv/databroker/v1/broker.proto",
-                "kuksa-proto/proto/sdv/databroker/v1/types.proto",
-                "kuksa-proto/proto/sdv/databroker/v1/collector.proto",
-                "kuksa-proto/proto/kuksa/val/v1/val.proto",
-                "kuksa-proto/proto/kuksa/val/v1/types.proto",
-                "kuksa-proto/proto/kuksa/val/v2/val.proto",
-                "kuksa-proto/proto/kuksa/val/v2/types.proto",
+                "proto/sdv/databroker/v1/broker.proto",
+                "proto/sdv/databroker/v1/types.proto",
+                "proto/sdv/databroker/v1/collector.proto",
+                "kuksa-proto/kuksa/val/v1/val.proto",
+                "kuksa-proto/kuksa/val/v1/types.proto",
+                "kuksa-proto/kuksa/val/v2/val.proto",
+                "kuksa-proto/kuksa/val/v2/types.proto",
             ],
-            &["kuksa-proto/proto"],
+            &["proto", "kuksa-proto"],
         )?;
 
     let out_dir = PathBuf::from(env::var("OUT_DIR")?);
@@ -38,31 +38,31 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .file_descriptor_set_path(out_dir.join("kuksa.val.v2_descriptor.bin"))
         .compile_protos(
             &[
-                "kuksa-proto/proto/kuksa/val/v2/val.proto",
-                "kuksa-proto/proto/kuksa/val/v2/types.proto",
+                "kuksa-proto/kuksa/val/v2/val.proto",
+                "kuksa-proto/kuksa/val/v2/types.proto",
             ],
-            &["kuksa-proto/proto"],
+            &["kuksa-proto"],
         )?;
 
     tonic_prost_build::configure()
         .file_descriptor_set_path(out_dir.join("kuksa.val.v1_descriptor.bin"))
         .compile_protos(
             &[
-                "kuksa-proto/proto/kuksa/val/v1/val.proto",
-                "kuksa-proto/proto/kuksa/val/v1/types.proto",
+                "kuksa-proto/kuksa/val/v1/val.proto",
+                "kuksa-proto/kuksa/val/v1/types.proto",
             ],
-            &["kuksa-proto/proto"],
+            &["kuksa-proto"],
         )?;
 
     tonic_prost_build::configure()
         .file_descriptor_set_path(out_dir.join("sdv.databroker.v1_descriptor.bin"))
         .compile_protos(
             &[
-                "kuksa-proto/proto/sdv/databroker/v1/types.proto",
-                "kuksa-proto/proto/sdv/databroker/v1/collector.proto",
-                "kuksa-proto/proto/sdv/databroker/v1/broker.proto",
+                "proto/sdv/databroker/v1/types.proto",
+                "proto/sdv/databroker/v1/collector.proto",
+                "proto/sdv/databroker/v1/broker.proto",
             ],
-            &["kuksa-proto/proto"],
+            &["proto"],
         )?;
 
     Ok(())
